@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نشاط التركيز والانتباه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky-top:#D7F0FF;
+    --sky-bottom:#F3FBFF;
+    --ink:#1F3B4D;
+    --card:#FFFFFFEE;
+    --red:#FF6B6B;
+    --red-dark:#D14F4F;
+    --blue:#3FA7F5;
+    --blue-dark:#2C86CC;
+    --yellow:#FFC93C;
+    --yellow-dark:#E0A800;
+    --green:#4ECD8B;
+    --green-dark:#339E6C;
+    --purple:#B18CFF;
+    --purple-dark:#8C63E0;
+    --target-color:#FF6B6B;
+    --target-dark:#D14F4F;
+    --shadow: 0 10px 25px rgba(31,59,77,0.15);
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;padding:0;height:100%;
+    font-family:'Baloo Bhaijaan 2','Tahoma',sans-serif;
+    background:linear-gradient(180deg,var(--sky-top) 0%, var(--sky-bottom) 65%);
+    color:var(--ink);
+    overflow:hidden;
+    -webkit-tap-highlight-color:transparent;
+    user-select:none;
+  }
+  .app{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    height:100%;
+    padding:14px 12px 0;
+  }
+  .header{ width:100%; max-width:520px; text-align:center; }
+  h1{
+    font-size:clamp(20px,5.6vw,28px);
+    font-weight:800;
+    margin:2px 0 4px;
+  }
+  .goal{
+    font-size:14px;
+    opacity:.65;
+    margin:0 0 10px;
+    font-weight:600;
+    line-height:1.6;
+  }
+  .instruction{
+    width:100%;
+    max-width:480px;
+    background:var(--card);
+    border-radius:22px;
+    box-shadow:var(--shadow);
+    padding:12px 18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    font-size:clamp(16px,4.6vw,20px);
+    font-weight:700;
+  }
+  .dot{
+    width:20px;height:20px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #fff, var(--target-color) 60%, var(--target-dark));
+    box-shadow:0 2px 4px rgba(0,0,0,.15);
+    transition:background .3s ease;
+  }
+  .level-indicator{
+    font-size:13px;
+    font-weight:700;
+    opacity:.55;
+    margin:0 0 8px;
+  }
+  .progress{
+    display:flex;
+    gap:10px;
+    margin-top:12px;
+  }
+  .timer-wrap{
+    margin-top:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+  }
+  .timer-badge{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    background:var(--card);
+    box-shadow:var(--shadow);
+    border-radius:999px;
+    padding:6px 18px;
+    font-weight:800;
+    font-size:16px;
+    min-width:78px;
+  }
+  .timer-badge #timerVal{ font-size:18px; }
+  .timer-badge.warn{
+    background:#FFF1EC;
+    color:var(--red-dark);
+    animation:tick .5s ease infinite;
+  }
+  @keyframes tick{
+    0%,100%{ transform:scale(1); }
+    50%{ transform:scale(1.08); }
+  }
+  .slot{
+    width:30px;height:30px;
+    border-radius:50%;
+    background:#fff;
+    border:3px solid #E3EEF4;
+    display:flex;align-items:center;justify-content:center;
+    font-size:15px;
+    transition:all .25s ease;
+  }
+  .slot.filled{
+    background:radial-gradient(circle at 35% 30%, #fff, var(--target-color) 60%, var(--target-dark));
+    border-color:var(--target-dark);
+    transform:scale(1.12);
+    transition:background .3s ease, border-color .3s ease, transform .25s ease;
+  }
+  .stage{
+    position:relative;
+    width:100%;
+    max-width:520px;
+    flex:1;
+    margin-top:12px;
+    border-radius:26px 26px 0 0;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse at 20% 100%, rgba(255,255,255,.5), transparent 55%),
+      radial-gradient(ellipse at 80% 90%, rgba(255,255,255,.35), transparent 50%);
+  }
+  .bubble{
+    position:absolute;
+    border-radius:50%;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .bubble .shine{
+    position:absolute;
+    top:14%; left:22%;
+    width:32%; height:22%;
+    background:rgba(255,255,255,.75);
+    border-radius:50%;
+    filter:blur(1px);
+  }
+  .bubble.pop{ animation:pop .35s ease forwards; }
+  @keyframes pop{
+    0%{ transform:scale(1); opacity:1; }
+    60%{ transform:scale(1.35); opacity:.7; }
+    100%{ transform:scale(1.7); opacity:0; }
+  }
+  .stage.shake{ animation:stageShake .4s ease; }
+  @keyframes stageShake{
+    0%,100%{ transform:translateX(0); }
+    20%{ transform:translateX(-8px); }
+    40%{ transform:translateX(8px); }
+    60%{ transform:translateX(-5px); }
+    80%{ transform:translateX(5px); }
+  }
+  .bubble.fadeout{ animation:fadeOut .5s ease forwards; }
+  @keyframes fadeOut{ to{ opacity:0; transform:scale(.7); } }
+  .bubble.wrong-shake{ animation:bubbleShake .35s ease; }
+  @keyframes bubbleShake{
+    0%,100%{ transform:translateX(0); }
+    25%{ transform:translateX(-6px); }
+    75%{ transform:translateX(6px); }
+  }
+
+  .toast{
+    position:absolute;
+    left:50%; top:14px;
+    transform:translateX(-50%);
+    background:rgba(31,59,77,.9);
+    color:#fff;
+    padding:8px 20px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:15px;
+    opacity:0;
+    pointer-events:none;
+    z-index:30;
+  }
+  .toast.show{ animation:toastIn 1.1s ease forwards; }
+  @keyframes toastIn{
+    0%{ opacity:0; transform:translate(-50%,-10px); }
+    15%{ opacity:1; transform:translate(-50%,0); }
+    80%{ opacity:1; }
+    100%{ opacity:0; transform:translate(-50%,-6px); }
+  }
+
+  .overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(243,251,255,.95);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    text-align:center;
+    padding:20px;
+    z-index:20;
+  }
+  .overlay p{
+    max-width:320px;
+    font-size:16px;
+    font-weight:600;
+    opacity:.75;
+    margin:0;
+    line-height:1.8;
+  }
+  .floaty{ font-size:46px; animation:float 2.4s ease-in-out infinite; }
+  @keyframes float{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-14px); }
+  }
+  button.big{
+    background:var(--red);
+    color:#fff;
+    border:none;
+    border-radius:999px;
+    padding:15px 36px;
+    font-family:inherit;
+    font-size:19px;
+    font-weight:800;
+    box-shadow:0 8px 0 var(--red-dark), var(--shadow);
+    cursor:pointer;
+  }
+  button.big:active{ transform:translateY(6px); box-shadow:0 2px 0 var(--red-dark); }
+  button.big.green{ background:var(--green); box-shadow:0 8px 0 #339E6C, var(--shadow); }
+  button.big.green:active{ box-shadow:0 2px 0 #339E6C; }
+  .stars{ font-size:40px; letter-spacing:6px; }
+  .footer-space{ height:6px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <h1>🎯 نشاط التركيز والانتباه</h1>
+    <p class="goal" id="goalText">اضغط فقط على الفقاعة المطلوبة<br>الهدف: إكمال 5 فقاعات من اللون الصحيح دون لمس اللون الآخر</p>
+    <p class="level-indicator" id="levelIndicator">المرحلة 1 من 5</p>
+    <div class="instruction">
+      <div class="dot" id="instructionDot"></div>
+      <span id="instructionText">اضغط على الفقاعة الحمراء</span>
+    </div>
+    <div class="progress" id="progress"></div>
+    <div class="timer-wrap">
+      <div class="timer-badge" id="timerBadge">⏱️ <span id="timerVal">20</span> ثانية</div>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="toast" id="toast"></div>
+    <div class="overlay" id="startOverlay">
+      <div class="floaty">🔴🔵🟡🟢🟣</div>
+      <p>5 مراحل ملونة! في كل مرحلة تظهر 5 فقاعات من اللون المطلوب و2 من لون آخر. اضغط على اللون المطلوب فقط، وأكمل جميع المراحل: أحمر، أزرق، أصفر، أخضر، بنفسجي.</p>
+      <button class="big" id="startBtn">ابدأ النشاط</button>
+    </div>
+  </div>
+  <div class="footer-space"></div>
+</div>
+
+<script>
+(function(){
+  const RED    = {key:'red',    name:'الحمراء',   hex:'#FF6B6B', dark:'#D14F4F'};
+  const BLUE   = {key:'blue',   name:'الزرقاء',   hex:'#3FA7F5', dark:'#2C86CC'};
+  const YELLOW = {key:'yellow', name:'الصفراء',   hex:'#FFC93C', dark:'#E0A800'};
+  const GREEN  = {key:'green',  name:'الخضراء',   hex:'#4ECD8B', dark:'#339E6C'};
+  const PURPLE = {key:'purple', name:'البنفسجية', hex:'#B18CFF', dark:'#8C63E0'};
+
+  // تسلسل المراحل: كل مرحلة لها لون مستهدف ولون مشتّت مختلف
+  const LEVELS = [
+    { target: RED,    distractor: BLUE   },
+    { target: BLUE,   distractor: YELLOW },
+    { target: YELLOW, distractor: GREEN  },
+    { target: GREEN,  distractor: PURPLE },
+    { target: PURPLE, distractor: RED    },
+  ];
+  let currentLevelIndex = 0;
+
+  const TARGET_COUNT = 5, DISTRACTOR_COUNT = 2;
+  const TOTAL = TARGET_COUNT + DISTRACTOR_COUNT;
+
+  const stage = document.getElementById('stage');
+  const startOverlay = document.getElementById('startOverlay');
+  const startBtn = document.getElementById('startBtn');
+  const progressEl = document.getElementById('progress');
+  const toast = document.getElementById('toast');
+  const instructionDot = document.getElementById('instructionDot');
+  const instructionText = document.getElementById('instructionText');
+  const levelIndicator = document.getElementById('levelIndicator');
+  const goalEl = document.getElementById('goalText');
+
+  // ===== النشاط الثاني: "أين اللون؟" =====
+  const QUESTIONS = [RED, BLUE, GREEN, PURPLE, YELLOW];
+  const ROUND_SECONDS_2 = 40;
+  let qIndex = 0;
+  let roamBubbles = [];
+
+  function applyLevelUI(){
+    const level = LEVELS[currentLevelIndex];
+    document.documentElement.style.setProperty('--target-color', level.target.hex);
+    document.documentElement.style.setProperty('--target-dark', level.target.dark);
+    instructionText.textContent = 'اضغط على الفقاعة ' + level.target.name;
+    levelIndicator.textContent = `المرحلة ${currentLevelIndex+1} من ${LEVELS.length} — اللون ${level.target.name.replace('ال','')}`;
+  }
+
+  const ROUND_SECONDS = 20;
+  const timerBadge = document.getElementById('timerBadge');
+  const timerVal = document.getElementById('timerVal');
+
+  let correctCount = 0;
+  let bubbles = [];
+  let voices = [];
+  let arVoice = null;
+  let timeLeft = ROUND_SECONDS;
+  let timerInterval = null;
+
+  function loadVoices(){
+    voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+    arVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ar')) || null;
+  }
+  if('speechSynthesis' in window){
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+  function speak(text){
+    try{
+      if(!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ar-SA';
+      if(arVoice) u.voice = arVoice;
+      u.rate = 0.95;
+      u.pitch = 1.05;
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+
+  function stopTimer(){
+    if(timerInterval){ clearInterval(timerInterval); timerInterval = null; }
+  }
+
+  function startTimer(seconds, onExpire){
+    stopTimer();
+    timeLeft = seconds;
+    timerVal.textContent = timeLeft;
+    timerBadge.classList.remove('warn');
+    timerInterval = setInterval(()=>{
+      timeLeft--;
+      timerVal.textContent = Math.max(timeLeft,0);
+      if(timeLeft <= 5){ timerBadge.classList.add('warn'); }
+      if(timeLeft <= 0){
+        stopTimer();
+        onExpire();
+      }
+    }, 1000);
+  }
+
+  function timeUp(){
+    stage.classList.remove('shake');
+    void stage.offsetWidth;
+    stage.classList.add('shake');
+    showToast('انتهى الوقت ⏱️', 'bad');
+    speak('انتهى الوقت، حاول مرة أخرى');
+    setTimeout(()=>{ spawnRound(); }, 900);
+  }
+
+  function buildProgressSlots(count){
+    const n = count || TARGET_COUNT;
+    progressEl.innerHTML = '';
+    for(let i=0;i<n;i++){
+      const s = document.createElement('div');
+      s.className = 'slot';
+      progressEl.appendChild(s);
+    }
+  }
+  function updateProgress(){
+    const slots = progressEl.querySelectorAll('.slot');
+    slots.forEach((s,i)=>{ s.classList.toggle('filled', i < correctCount); });
+  }
+  function fillSlotColored(index, color){
+    const slot = progressEl.children[index];
+    if(!slot) return;
+    slot.classList.add('filled');
+    slot.style.background = `radial-gradient(circle at 35% 30%, #fff, ${color.hex} 60%, ${color.dark})`;
+    slot.style.borderColor = color.dark;
+  }
+  function resetSlotsPlain(){
+    Array.from(progressEl.children).forEach(s=>{
+      s.classList.remove('filled');
+      s.style.background = '';
+      s.style.borderColor = '';
+    });
+  }
+
+  function showToast(text, tone){
+    toast.textContent = text;
+    toast.style.background = tone === 'bad' ? 'rgba(209,79,79,.92)' : 'rgba(31,59,77,.9)';
+    toast.classList.remove('show');
+    void toast.offsetWidth;
+    toast.classList.add('show');
+  }
+
+  // نضع 7 مواقع تقريبية موزعة على الشاشة (شبكة 3x3 مع اختيار 7 خلايا) ثم نخلطها
+  function getPositions(count){
+    const stageRect = stage.getBoundingClientRect();
+    const cols = 3, rows = 3;
+    const cellW = stageRect.width / cols;
+    const cellH = stageRect.height / rows;
+    let cells = [];
+    for(let r=0;r<rows;r++){
+      for(let c=0;c<cols;c++){
+        cells.push({r,c});
+      }
+    }
+    // نخلط الخلايا ونأخذ العدد المطلوب
+    for(let i=cells.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [cells[i],cells[j]] = [cells[j],cells[i]];
+    }
+    cells = cells.slice(0,count);
+    const size = Math.min(cellW,cellH) * 0.55;
+    return cells.map(cell=>{
+      const jitterX = (Math.random()-0.5) * (cellW*0.25);
+      const jitterY = (Math.random()-0.5) * (cellH*0.25);
+      let left = cell.c*cellW + (cellW-size)/2 + jitterX;
+      let top = cell.r*cellH + (cellH-size)/2 + jitterY;
+      left = Math.max(4, Math.min(stageRect.width-size-4, left));
+      top = Math.max(4, Math.min(stageRect.height-size-4, top));
+      return {left, top, size};
+    });
+  }
+
+  function createBubbleEl(color, pos){
+    const el = document.createElement('div');
+    el.className = 'bubble';
+    el.style.width = pos.size+'px';
+    el.style.height = pos.size+'px';
+    el.style.left = pos.left+'px';
+    el.style.top = pos.top+'px';
+    el.style.background = `radial-gradient(circle at 35% 30%, rgba(255,255,255,.9), ${color.hex}CC 55%, ${color.hex}99)`;
+    el.style.border = `2px solid ${color.hex}`;
+    el.style.boxShadow = '0 4px 10px rgba(0,0,0,.12)';
+    // حركة بطيئة ولطيفة (تمايل خفيف) لإعطاء الطفل وقتاً للتركيز
+    const dur = (3.5 + Math.random()*2).toFixed(2);
+    const delay = (Math.random()*2).toFixed(2);
+    const dx = (6 + Math.random()*8).toFixed(0);
+    el.animate([
+      { transform:'translate(0px,0px)' },
+      { transform:`translate(${dx}px,-10px)` },
+      { transform:'translate(0px,0px)' },
+      { transform:`translate(-${dx}px,10px)` },
+      { transform:'translate(0px,0px)' }
+    ], { duration: dur*1000, delay: delay*1000, iterations: Infinity, easing:'ease-in-out' });
+
+    const shine = document.createElement('div');
+    shine.className = 'shine';
+    el.appendChild(shine);
+    return el;
+  }
+
+  function clearBubbles(animated){
+    bubbles.forEach(b=>{
+      if(animated){
+        b.el.classList.add('fadeout');
+        setTimeout(()=>{ if(b.el.parentNode) b.el.parentNode.removeChild(b.el); }, 500);
+      } else {
+        if(b.el.parentNode) b.el.parentNode.removeChild(b.el);
+      }
+    });
+    bubbles = [];
+  }
+
+  function spawnRound(){
+    applyLevelUI();
+    clearBubbles(false);
+    correctCount = 0;
+    updateProgress();
+
+    const level = LEVELS[currentLevelIndex];
+    let colorList = [];
+    for(let i=0;i<TARGET_COUNT;i++) colorList.push(level.target);
+    for(let i=0;i<DISTRACTOR_COUNT;i++) colorList.push(level.distractor);
+    // خلط الترتيب حتى لا يكون لون التشتيت دائماً في نفس مكانه
+    for(let i=colorList.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [colorList[i],colorList[j]] = [colorList[j],colorList[i]];
+    }
+
+    const positions = getPositions(TOTAL);
+    colorList.forEach((color,i)=>{
+      const pos = positions[i];
+      const el = createBubbleEl(color, pos);
+      stage.appendChild(el);
+      const b = { el, color, popped:false };
+      bubbles.push(b);
+      el.addEventListener('click', ()=>handleTap(b));
+      el.addEventListener('touchstart',(e)=>{ e.preventDefault(); handleTap(b); }, {passive:false});
+    });
+
+    startTimer(ROUND_SECONDS, timeUp);
+  }
+
+  function handleTap(b){
+    if(b.popped) return;
+    const level = LEVELS[currentLevelIndex];
+    if(b.color.key === level.target.key){
+      b.popped = true;
+      b.el.classList.add('pop');
+      setTimeout(()=>{ if(b.el.parentNode) b.el.parentNode.removeChild(b.el); }, 350);
+      correctCount++;
+      updateProgress();
+      speak('ممتاز');
+      showToast('ممتاز! 👏');
+
+      if(correctCount >= TARGET_COUNT){
+        stopTimer();
+        setTimeout(()=>{ finishRound(); }, 450);
+      }
+    } else {
+      // ضغط خاطئ على لون التشتيت -> إعادة المرحلة الحالية من جديد
+      stopTimer();
+      stage.classList.remove('shake');
+      void stage.offsetWidth;
+      stage.classList.add('shake');
+      showToast('حاول مرة أخرى 🙂', 'bad');
+      speak('حاول مرة أخرى');
+      setTimeout(()=>{ spawnRound(); }, 700);
+    }
+  }
+
+  function finishRound(){
+    clearBubbles(true);
+    const isLast = currentLevelIndex >= LEVELS.length - 1;
+    const overlay = document.createElement('div');
+    overlay.className = 'overlay';
+
+    if(isLast){
+      speak('رائع! أنهيت نشاط الألوان! أنت بطل');
+      overlay.innerHTML = `
+        <div class="stars">⭐🏆⭐</div>
+        <h2 style="margin:0;font-size:24px;">أكملت جميع الألوان! 🎉</h2>
+        <p>أحسنت! أنهيت المراحل الخمس: الأحمر، الأزرق، الأصفر، الأخضر، والبنفسجي. جاهز لنشاط جديد؟</p>
+        <button class="big green" id="nextActivityBtn">النشاط التالي: أين اللون؟ 🔊</button>
+      `;
+      stage.appendChild(overlay);
+      document.getElementById('nextActivityBtn').addEventListener('click', ()=>{
+        overlay.remove();
+        startActivity2();
+      });
+    } else {
+      const nextLevel = LEVELS[currentLevelIndex+1];
+      speak('أحسنت! ممتاز جداً');
+      overlay.innerHTML = `
+        <div class="stars">⭐⭐⭐</div>
+        <h2 style="margin:0;font-size:24px;">أحسنت! أكملت هذه المرحلة 🎉</h2>
+        <p>المرحلة القادمة: اللون ${nextLevel.target.name}</p>
+        <button class="big green" id="nextBtn">المرحلة التالية</button>
+      `;
+      stage.appendChild(overlay);
+      document.getElementById('nextBtn').addEventListener('click', ()=>{
+        overlay.remove();
+        currentLevelIndex++;
+        spawnRound();
+      });
+    }
+  }
+
+  // ---- بناء فقاعة متجولة (تتحرك بسرعة أعلى قليلاً من النشاط الأول) ----
+  function randomPositionWithinStage(size){
+    const stageRect = stage.getBoundingClientRect();
+    const left = Math.random()*(Math.max(stageRect.width - size - 8, 0)) + 4;
+    const top = Math.random()*(Math.max(stageRect.height - size - 8, 0)) + 4;
+    return {left, top};
+  }
+
+  function createRoamingBubble(color, size, pos){
+    const el = document.createElement('div');
+    el.className = 'bubble';
+    el.style.width = size+'px';
+    el.style.height = size+'px';
+    el.style.left = pos.left+'px';
+    el.style.top = pos.top+'px';
+    el.style.background = `radial-gradient(circle at 35% 30%, rgba(255,255,255,.9), ${color.hex}CC 55%, ${color.hex}99)`;
+    el.style.border = `2px solid ${color.hex}`;
+    el.style.boxShadow = '0 4px 10px rgba(0,0,0,.12)';
+    // انتقال أسرع قليلاً من تمايل النشاط الأول (3.5-5.5 ثانية) لإضافة تحدٍ بصري بسيط
+    el.style.transition = 'left 1.8s ease-in-out, top 1.8s ease-in-out, transform .25s ease';
+    const shine = document.createElement('div');
+    shine.className = 'shine';
+    el.appendChild(shine);
+    return el;
+  }
+
+  function startRoaming(b){
+    b.roamInterval = setInterval(()=>{
+      const pos = randomPositionWithinStage(b.size);
+      b.el.style.left = pos.left+'px';
+      b.el.style.top = pos.top+'px';
+    }, 1700 + Math.random()*600);
+  }
+
+  function clearRoamBubbles(){
+    roamBubbles.forEach(b=>{
+      if(b.roamInterval) clearInterval(b.roamInterval);
+      if(b.el.parentNode) b.el.parentNode.removeChild(b.el);
+    });
+    roamBubbles = [];
+  }
+
+  function startActivity2(){
+    clearBubbles(false);
+    clearRoamBubbles();
+    goalEl.innerHTML = 'استمع جيداً لصوت النظام، ثم اضغط على اللون الذي ينطقه<br>الهدف: التعرف على 5 ألوان خلال 40 ثانية';
+    buildProgressSlots(QUESTIONS.length);
+    resetSlotsPlain();
+    qIndex = 0;
+
+    const size = 60;
+    QUESTIONS.forEach(color=>{
+      const pos = randomPositionWithinStage(size);
+      const el = createRoamingBubble(color, size, pos);
+      stage.appendChild(el);
+      const b = { el, color, size };
+      roamBubbles.push(b);
+      startRoaming(b);
+      el.addEventListener('click', ()=>handleTap2(b));
+      el.addEventListener('touchstart', (e)=>{ e.preventDefault(); handleTap2(b); }, {passive:false});
+    });
+
+    startTimer(ROUND_SECONDS_2, timeUp2);
+    askQuestion();
+  }
+
+  function askQuestion(){
+    const color = QUESTIONS[qIndex];
+    document.documentElement.style.setProperty('--target-color', color.hex);
+    document.documentElement.style.setProperty('--target-dark', color.dark);
+    instructionText.textContent = 'أين اللون ' + color.name + '؟';
+    levelIndicator.textContent = `النشاط الثاني: أين اللون؟ — السؤال ${qIndex+1} من ${QUESTIONS.length}`;
+    speak('أين اللون ' + color.name + '؟');
+  }
+
+  function handleTap2(b){
+    const color = QUESTIONS[qIndex];
+    if(b.color.key === color.key){
+      fillSlotColored(qIndex, color);
+      b.el.style.transform = 'scale(1.18)';
+      setTimeout(()=>{ b.el.style.transform = ''; }, 300);
+      showToast('أحسنت! 👏');
+
+      qIndex++;
+      if(qIndex >= QUESTIONS.length){
+        stopTimer();
+        setTimeout(()=>{ finishActivity2(); }, 500);
+      } else {
+        setTimeout(()=>{ askQuestion(); }, 900);
+      }
+    } else {
+      b.el.classList.remove('wrong-shake');
+      void b.el.offsetWidth;
+      b.el.classList.add('wrong-shake');
+      showToast('حاول مرة أخرى 🙂', 'bad');
+    }
+  }
+
+  function timeUp2(){
+    stage.classList.remove('shake');
+    void stage.offsetWidth;
+    stage.classList.add('shake');
+    showToast('انتهى الوقت ⏱️', 'bad');
+    speak('انتهى الوقت، لنبدأ النشاط من جديد');
+    setTimeout(()=>{ startActivity2(); }, 1000);
+  }
+
+  function finishActivity2(){
+    clearRoamBubbles();
+    speak('رائع جداً! تعرفت على كل الألوان');
+    const overlay = document.createElement('div');
+    overlay.className = 'overlay';
+    overlay.innerHTML = `
+      <div class="stars">🏆⭐🏆</div>
+      <h2 style="margin:0;font-size:24px;">رائع! أنهيت نشاط "أين اللون؟" 🎉</h2>
+      <p>تعرفت على جميع الألوان بسرعة وتركيز عالٍ.</p>
+      <button class="big green" id="restartAllBtn">إعادة كل الأنشطة من البداية</button>
+    `;
+    stage.appendChild(overlay);
+    document.getElementById('restartAllBtn').addEventListener('click', ()=>{
+      overlay.remove();
+      currentLevelIndex = 0;
+      goalEl.innerHTML = 'اضغط فقط على الفقاعة المطلوبة<br>الهدف: إكمال 5 فقاعات من اللون الصحيح دون لمس اللون الآخر';
+      buildProgressSlots(TARGET_COUNT);
+      spawnRound();
+    });
+  }
+
+  buildProgressSlots();
+  applyLevelUI();
+
+  startBtn.addEventListener('click', ()=>{
+    startOverlay.remove();
+    spawnRound();
+  });
+})();
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
